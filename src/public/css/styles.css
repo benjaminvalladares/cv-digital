@@ -1,0 +1,104 @@
+/* Plataforma CV Digital — estilos
+   Idea: un currículum impreso. Papel azulado, tinta azul marino, un único azul cobalto de acento,
+   líneas finas como separadores y etiquetas a la izquierda como en un CV real. */
+:root{
+  --bg:#eceff4; --surface:#ffffff; --ink:#0f1b33; --muted:#566178; --rule:#c9d1de;
+  --accent:#1d4ed8; --accent-ink:#ffffff; --danger:#b42318; --ok:#067647;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1424; --surface:#141d33; --ink:#e8edf7; --muted:#9aa6bf; --rule:#2a3654;
+        --accent:#7aa2ff; --accent-ink:#0d1424; --danger:#ff8a80; --ok:#6ce2a4;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 var(--sans)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+img{max-width:100%;display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+
+/* Cabecera */
+.site-header{border-bottom:1px solid var(--rule);background:var(--surface)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;flex-wrap:wrap}
+.brand{font:700 1.15rem var(--serif);color:var(--ink);text-decoration:none}
+.nav{display:flex;gap:1.25rem;align-items:center}
+.nav a,.nav button{color:var(--ink);text-decoration:none;font:inherit;background:none;border:0;cursor:pointer;padding:.25rem 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav button:hover,.nav a[aria-current]{border-bottom-color:var(--accent)}
+
+/* Portada */
+.hero{padding:4.5rem 0 2.5rem}
+.hero h1{font:700 clamp(2.6rem,8vw,5.6rem)/1 var(--serif);letter-spacing:-.02em;margin:0 0 1.25rem;max-width:14ch}
+.hero p{max-width:60ch;color:var(--muted);font-size:1.1rem;margin:0}
+
+/* Equipo: filas tipo índice */
+.equipo{border-top:2px solid var(--ink);margin:2rem 0 4rem}
+.miembro{display:grid;grid-template-columns:132px 1fr auto;gap:1.5rem;align-items:center;padding:1.5rem 0;border-bottom:1px solid var(--rule)}
+.miembro img{width:132px;height:132px;object-fit:cover;border-radius:2px}
+.miembro h2{font:700 1.7rem/1.15 var(--serif);margin:0}
+.miembro .titulo{color:var(--accent);font-weight:600;margin:.2rem 0 .5rem}
+.miembro .desc{margin:0;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:62ch}
+.boton{display:inline-block;background:var(--accent);color:var(--accent-ink);border:2px solid var(--accent);padding:.6rem 1.1rem;font:600 .95rem var(--sans);text-decoration:none;cursor:pointer;border-radius:2px}
+.boton:hover{filter:brightness(1.1)}
+.boton.sec{background:transparent;color:var(--ink);border-color:var(--ink)}
+.boton.peligro{background:transparent;color:var(--danger);border-color:var(--danger)}
+.boton.chico{padding:.3rem .7rem;font-size:.85rem}
+
+/* Perfil individual */
+.otros{display:flex;gap:1rem;flex-wrap:wrap;padding:1rem 0;font-size:.95rem}
+.otros a{color:var(--muted);text-decoration:none;border-bottom:2px solid transparent}
+.otros a[aria-current]{color:var(--ink);border-bottom-color:var(--accent);font-weight:600}
+.cv{display:grid;grid-template-columns:280px 1fr;gap:3rem;padding:1.5rem 0 4rem}
+.cv aside{position:sticky;top:1rem;align-self:start}
+.cv aside img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:2px;margin-bottom:1.25rem}
+.cv aside h1{font:700 2rem/1.1 var(--serif);margin:0 0 .4rem}
+.cv aside .titulo{color:var(--accent);font-weight:600;margin:0 0 1rem}
+.cv aside p{color:var(--muted);margin:0}
+.seccion{display:grid;grid-template-columns:150px 1fr;gap:1.5rem;padding:1.5rem 0;border-top:1px solid var(--rule)}
+.seccion:first-child{border-top:2px solid var(--ink)}
+.seccion h2{font:700 1.05rem var(--serif);margin:0}
+.item{margin-bottom:1.1rem}
+.item:last-child{margin-bottom:0}
+.item h3{font-size:1.05rem;margin:0}
+.item .meta{color:var(--muted);font-size:.92rem;margin:0}
+.item p{margin:.3rem 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
+.chips li{border:1px solid var(--ink);padding:.15rem .7rem;border-radius:2px;font-size:.92rem}
+.chips small{color:var(--muted);margin-left:.35rem}
+.vacio{color:var(--muted);font-style:italic;margin:0}
+
+/* Formularios y panel */
+.tarjeta{background:var(--surface);border:1px solid var(--rule);padding:1.5rem;border-radius:2px}
+.login{max-width:420px;margin:4rem auto}
+.login h1{font:700 2rem var(--serif);margin:0 0 1rem}
+label{display:block;font-weight:600;font-size:.92rem;margin-bottom:1rem}
+input,textarea,select{display:block;width:100%;margin-top:.3rem;padding:.6rem .7rem;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:2px}
+.msg{padding:.7rem .9rem;margin-bottom:1rem;border-left:4px solid;font-size:.95rem}
+.msg.error{border-color:var(--danger);color:var(--danger)}
+.msg.ok{border-color:var(--ok);color:var(--ok)}
+.msg:empty{display:none}
+.tabs{display:flex;gap:.25rem;flex-wrap:wrap;border-bottom:2px solid var(--ink);margin:1.5rem 0}
+.tabs button{background:none;border:0;padding:.6rem 1rem;font:inherit;color:var(--ink);cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected="true"]{border-bottom-color:var(--accent);font-weight:700}
+.panel-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;padding-bottom:4rem}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:.8rem 0;border-bottom:1px solid var(--rule)}
+.lista .acciones{display:flex;gap:.4rem;flex-shrink:0}
+.lista small{display:block;color:var(--muted)}
+.admin-top{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;padding-top:2rem}
+.admin-top h1{font:700 2rem var(--serif);margin:0}
+.admin-top p{margin:0;color:var(--muted)}
+footer{border-top:1px solid var(--rule);padding:1.5rem 0;color:var(--muted);font-size:.9rem}
+
+@media (max-width:820px){
+  .miembro{grid-template-columns:96px 1fr}
+  .miembro img{width:96px;height:96px}
+  .miembro .boton{grid-column:1/-1;justify-self:start}
+  .cv{grid-template-columns:1fr;gap:1.5rem}
+  .cv aside{position:static;display:grid;grid-template-columns:120px 1fr;gap:1rem;align-items:start}
+  .cv aside img{margin:0}
+  .seccion{grid-template-columns:1fr;gap:.75rem}
+  .panel-grid{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

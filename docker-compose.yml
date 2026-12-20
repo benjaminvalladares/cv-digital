@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    container_name: cv-digital
+    ports:
+      - "8080:80"
+    volumes:
+      - dbdata:/data                              # base de datos SQLite persistente
+      - uploads:/var/www/app/public/uploads       # fotos subidas persistentes
+    restart: unless-stopped
+
+volumes:
+  dbdata:
+  uploads:
