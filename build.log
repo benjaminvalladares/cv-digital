@@ -1,0 +1,338 @@
+--progress is a global compose flag, better use `docker compose --progress xx build ...
+ Image cv-digital-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 514B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.51kB done
+#2 DONE 0.0s
+
+#3 [auth] library/composer:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [auth] library/php:pull token for registry-1.docker.io
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/composer:2
+#5 ...
+
+#6 [internal] load metadata for docker.io/library/php:8.3-apache
+#6 DONE 0.2s
+
+#5 [internal] load metadata for docker.io/library/composer:2
+#5 DONE 0.2s
+
+#7 [internal] load .dockerignore
+#7 transferring context: 56B done
+#7 DONE 0.0s
+
+#8 [stage-0  1/11] FROM docker.io/library/php:8.3-apache@sha256:dc07abfeed4c3b80ab0e1d73a12f1823b0078b762d1976e31b58105ab1695fe4
+#8 resolve docker.io/library/php:8.3-apache@sha256:dc07abfeed4c3b80ab0e1d73a12f1823b0078b762d1976e31b58105ab1695fe4 0.0s done
+#8 CACHED
+
+#9 FROM docker.io/library/composer:2@sha256:d301f89c4b4af25be5c735b80cac42e3caaa06c638006b10fa81ab39c4d92646
+#9 resolve docker.io/library/composer:2@sha256:d301f89c4b4af25be5c735b80cac42e3caaa06c638006b10fa81ab39c4d92646 0.0s done
+#9 CACHED
+
+#10 [internal] load build context
+#10 transferring context: 3.31kB done
+#10 DONE 0.0s
+
+#11 [stage-0  2/11] RUN apt-get update  && apt-get install -y --no-install-recommends git unzip libzip-dev  && docker-php-ext-install zip  && rm -rf /var/lib/apt/lists/*
+#11 0.253 Hit:1 http://deb.debian.org/debian trixie InRelease
+#11 0.253 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#11 0.262 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#11 0.281 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+#11 0.375 Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+#11 0.378 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [332 kB]
+#11 1.092 Fetched 10.1 MB in 1s (11.6 MB/s)
+#11 1.092 Reading package lists...
+#11 1.696 Reading package lists...
+#11 2.272 Building dependency tree...
+#11 2.394 Reading state information...
+#11 2.553 The following additional packages will be installed:
+#11 2.554   git-man libcurl3t64-gnutls liberror-perl libngtcp2-16
+#11 2.554   libngtcp2-crypto-gnutls8 libzip5 zipcmp zipmerge ziptool zlib1g-dev
+#11 2.555 Suggested packages:
+#11 2.555   gettext-base git-doc git-email git-gui gitk gitweb git-cvs git-mediawiki
+#11 2.555   git-svn zip
+#11 2.555 Recommended packages:
+#11 2.555   less ssh-client
+#11 2.637 The following NEW packages will be installed:
+#11 2.637   git git-man libcurl3t64-gnutls liberror-perl libngtcp2-16
+#11 2.638   libngtcp2-crypto-gnutls8 libzip-dev libzip5 unzip zipcmp zipmerge ziptool
+#11 2.638   zlib1g-dev
+#11 2.671 0 upgraded, 13 newly installed, 0 to remove and 0 not upgraded.
+#11 2.671 Need to get 13.0 MB of archives.
+#11 2.671 After this operation, 56.6 MB of additional disk space will be used.
+#11 2.671 Get:1 http://deb.debian.org/debian trixie/main amd64 libngtcp2-16 amd64 1.11.0-1+deb13u1 [132 kB]
+#11 2.687 Get:2 http://deb.debian.org/debian trixie/main amd64 libngtcp2-crypto-gnutls8 amd64 1.11.0-1+deb13u1 [29.5 kB]
+#11 2.688 Get:3 http://deb.debian.org/debian trixie/main amd64 libcurl3t64-gnutls amd64 8.14.1-2+deb13u7 [385 kB]
+#11 2.696 Get:4 http://deb.debian.org/debian trixie/main amd64 liberror-perl all 0.17030-1 [26.9 kB]
+#11 2.696 Get:5 http://deb.debian.org/debian trixie/main amd64 git-man all 1:2.47.3-0+deb13u1 [2205 kB]
+#11 2.713 Get:6 http://deb.debian.org/debian trixie/main amd64 git amd64 1:2.47.3-0+deb13u1 [8862 kB]
+#11 2.757 Get:7 http://deb.debian.org/debian trixie/main amd64 libzip5 amd64 1.11.3-2 [62.6 kB]
+#11 2.759 Get:8 http://deb.debian.org/debian trixie/main amd64 zipcmp amd64 1.11.3-2 [19.8 kB]
+#11 2.759 Get:9 http://deb.debian.org/debian trixie/main amd64 zipmerge amd64 1.11.3-2 [14.5 kB]
+#11 2.759 Get:10 http://deb.debian.org/debian trixie/main amd64 ziptool amd64 1.11.3-2 [22.6 kB]
+#11 2.760 Get:11 http://deb.debian.org/debian trixie/main amd64 zlib1g-dev amd64 1:1.3.dfsg+really1.3.1-1+deb13u1 [920 kB]
+#11 2.764 Get:12 http://deb.debian.org/debian trixie/main amd64 libzip-dev amd64 1.11.3-2 [181 kB]
+#11 2.765 Get:13 http://deb.debian.org/debian trixie/main amd64 unzip amd64 6.0-29+deb13u1 [173 kB]
+#11 3.378 debconf: unable to initialize frontend: Dialog
+#11 3.378 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#11 3.378 debconf: falling back to frontend: Readline
+#11 3.387 debconf: unable to initialize frontend: Readline
+#11 3.387 debconf: (This frontend requires a controlling tty.)
+#11 3.387 debconf: falling back to frontend: Teletype
+#11 3.392 debconf: unable to initialize frontend: Teletype
+#11 3.392 debconf: (This frontend requires a controlling tty.)
+#11 3.392 debconf: falling back to frontend: Noninteractive
+#11 4.022 Fetched 13.0 MB in 0s (110 MB/s)
+#11 4.050 Selecting previously unselected package libngtcp2-16:amd64.
+#11 4.050 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 15589 files and directories currently installed.)
+#11 4.063 Preparing to unpack .../00-libngtcp2-16_1.11.0-1+deb13u1_amd64.deb ...
+#11 4.069 Unpacking libngtcp2-16:amd64 (1.11.0-1+deb13u1) ...
+#11 4.105 Selecting previously unselected package libngtcp2-crypto-gnutls8:amd64.
+#11 4.107 Preparing to unpack .../01-libngtcp2-crypto-gnutls8_1.11.0-1+deb13u1_amd64.deb ...
+#11 4.110 Unpacking libngtcp2-crypto-gnutls8:amd64 (1.11.0-1+deb13u1) ...
+#11 4.139 Selecting previously unselected package libcurl3t64-gnutls:amd64.
+#11 4.142 Preparing to unpack .../02-libcurl3t64-gnutls_8.14.1-2+deb13u7_amd64.deb ...
+#11 4.145 Unpacking libcurl3t64-gnutls:amd64 (8.14.1-2+deb13u7) ...
+#11 4.187 Selecting previously unselected package liberror-perl.
+#11 4.189 Preparing to unpack .../03-liberror-perl_0.17030-1_all.deb ...
+#11 4.193 Unpacking liberror-perl (0.17030-1) ...
+#11 4.222 Selecting previously unselected package git-man.
+#11 4.224 Preparing to unpack .../04-git-man_1%3a2.47.3-0+deb13u1_all.deb ...
+#11 4.228 Unpacking git-man (1:2.47.3-0+deb13u1) ...
+#11 4.303 Selecting previously unselected package git.
+#11 4.306 Preparing to unpack .../05-git_1%3a2.47.3-0+deb13u1_amd64.deb ...
+#11 4.314 Unpacking git (1:2.47.3-0+deb13u1) ...
+#11 4.773 Selecting previously unselected package libzip5:amd64.
+#11 4.779 Preparing to unpack .../06-libzip5_1.11.3-2_amd64.deb ...
+#11 4.783 Unpacking libzip5:amd64 (1.11.3-2) ...
+#11 4.816 Selecting previously unselected package zipcmp.
+#11 4.819 Preparing to unpack .../07-zipcmp_1.11.3-2_amd64.deb ...
+#11 4.822 Unpacking zipcmp (1.11.3-2) ...
+#11 4.849 Selecting previously unselected package zipmerge.
+#11 4.852 Preparing to unpack .../08-zipmerge_1.11.3-2_amd64.deb ...
+#11 4.857 Unpacking zipmerge (1.11.3-2) ...
+#11 4.882 Selecting previously unselected package ziptool.
+#11 4.885 Preparing to unpack .../09-ziptool_1.11.3-2_amd64.deb ...
+#11 4.889 Unpacking ziptool (1.11.3-2) ...
+#11 4.937 Selecting previously unselected package zlib1g-dev:amd64.
+#11 4.940 Preparing to unpack .../10-zlib1g-dev_1%3a1.3.dfsg+really1.3.1-1+deb13u1_amd64.deb ...
+#11 4.946 Unpacking zlib1g-dev:amd64 (1:1.3.dfsg+really1.3.1-1+deb13u1) ...
+#11 4.989 Selecting previously unselected package libzip-dev:amd64.
+#11 4.993 Preparing to unpack .../11-libzip-dev_1.11.3-2_amd64.deb ...
+#11 4.997 Unpacking libzip-dev:amd64 (1.11.3-2) ...
+#11 5.037 Selecting previously unselected package unzip.
+#11 5.039 Preparing to unpack .../12-unzip_6.0-29+deb13u1_amd64.deb ...
+#11 5.043 Unpacking unzip (6.0-29+deb13u1) ...
+#11 5.097 Setting up libzip5:amd64 (1.11.3-2) ...
+#11 5.108 Setting up unzip (6.0-29+deb13u1) ...
+#11 5.122 Setting up zipmerge (1.11.3-2) ...
+#11 5.131 Setting up liberror-perl (0.17030-1) ...
+#11 5.139 Setting up zlib1g-dev:amd64 (1:1.3.dfsg+really1.3.1-1+deb13u1) ...
+#11 5.148 Setting up zipcmp (1.11.3-2) ...
+#11 5.157 Setting up git-man (1:2.47.3-0+deb13u1) ...
+#11 5.173 Setting up libngtcp2-16:amd64 (1.11.0-1+deb13u1) ...
+#11 5.188 Setting up ziptool (1.11.3-2) ...
+#11 5.196 Setting up libngtcp2-crypto-gnutls8:amd64 (1.11.0-1+deb13u1) ...
+#11 5.205 Setting up libzip-dev:amd64 (1.11.3-2) ...
+#11 5.214 Setting up libcurl3t64-gnutls:amd64 (8.14.1-2+deb13u7) ...
+#11 5.223 Setting up git (1:2.47.3-0+deb13u1) ...
+#11 5.243 Processing triggers for libc-bin (2.41-12+deb13u6) ...
+#11 7.672 Configuring for:
+#11 7.672 PHP Api Version:         20230831
+#11 7.672 Zend Module Api No:      20230831
+#11 7.672 Zend Extension Api No:   420230831
+#11 8.383 checking for grep that handles long lines and -e... /usr/bin/grep
+#11 8.385 checking for egrep... /usr/bin/grep -E
+#11 8.388 checking for a sed that does not truncate output... /usr/bin/sed
+#11 8.420 checking for pkg-config... /usr/bin/pkg-config
+#11 8.420 checking pkg-config is at least version 0.9.0... yes
+#11 8.422 checking for cc... cc
+#11 8.463 checking whether the C compiler works... yes
+#11 8.503 checking for C compiler default output file name... a.out
+#11 8.505 checking for suffix of executables... 
+#11 8.543 checking whether we are cross compiling... no
+#11 8.589 checking for suffix of object files... o
+#11 8.611 checking whether the compiler supports GNU C... yes
+#11 8.646 checking whether cc accepts -g... yes
+#11 8.678 checking for cc option to enable C11 features... none needed
+#11 8.726 checking how to run the C preprocessor... cc -E
+#11 8.817 checking for egrep -e... (cached) /usr/bin/grep -E
+#11 8.818 checking for icc... no
+#11 8.830 checking for suncc... no
+#11 8.843 checking for system library directory... lib
+#11 8.844 checking if compiler supports -Wl,-rpath,... yes
+#11 8.899 checking build system type... x86_64-pc-linux-gnu
+#11 8.906 checking host system type... x86_64-pc-linux-gnu
+#11 8.906 checking target system type... x86_64-pc-linux-gnu
+#11 8.951 checking for PHP prefix... /usr/local
+#11 8.951 checking for PHP includes... -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib
+#11 8.952 checking for PHP extension directory... /usr/local/lib/php/extensions/no-debug-non-zts-20230831
+#11 8.952 checking for PHP installed headers prefix... /usr/local/include/php
+#11 8.952 checking if debug is enabled... no
+#11 8.975 checking if zts is enabled... no
+#11 8.994 checking for gawk... no
+#11 8.995 checking for nawk... nawk
+#11 8.995 checking if nawk is broken... no
+#11 8.997 checking for zip archive read/write support... yes, shared
+#11 8.999 checking for libzip >= 0.11 libzip != 1.3.1 libzip != 1.7.0... yes
+#11 9.012 checking for zip_file_set_mtime in -lzip... yes
+#11 9.072 checking for zip_file_set_encryption in -lzip... yes
+#11 9.135 checking for zip_libzip_version in -lzip... yes
+#11 9.195 checking for zip_register_progress_callback_with_state in -lzip... yes
+#11 9.259 checking for zip_register_cancel_callback_with_state in -lzip... yes
+#11 9.322 checking for zip_compression_method_supported in -lzip... yes
+#11 9.385 checking for a sed that does not truncate output... /usr/bin/sed
+#11 9.389 checking for ld used by cc... /usr/bin/ld
+#11 9.398 checking if the linker (/usr/bin/ld) is GNU ld... yes
+#11 9.400 checking for /usr/bin/ld option to reload object files... -r
+#11 9.400 checking for BSD-compatible nm... /usr/bin/nm -B
+#11 9.404 checking whether ln -s works... yes
+#11 9.404 checking how to recognize dependent libraries... pass_all
+#11 9.421 checking for stdio.h... yes
+#11 9.442 checking for stdlib.h... yes
+#11 9.469 checking for string.h... yes
+#11 9.497 checking for inttypes.h... yes
+#11 9.524 checking for stdint.h... yes
+#11 9.553 checking for strings.h... yes
+#11 9.579 checking for sys/stat.h... yes
+#11 9.607 checking for sys/types.h... yes
+#11 9.635 checking for unistd.h... yes
+#11 9.669 checking for dlfcn.h... yes
+#11 9.700 checking the maximum length of command line arguments... 1572864
+#11 9.706 checking command to parse /usr/bin/nm -B output from cc object... ok
+#11 9.788 checking for objdir... .libs
+#11 9.796 checking for ar... ar
+#11 9.796 checking for ranlib... ranlib
+#11 9.796 checking for strip... strip
+#11 9.882 checking if cc supports -fno-rtti -fno-exceptions... no
+#11 9.909 checking for cc option to produce PIC... -fPIC
+#11 9.909 checking if cc PIC flag -fPIC works... yes
+#11 9.934 checking if cc static flag -static works... yes
+#11 10.02 checking if cc supports -c -o file.o... yes
+#11 10.05 checking whether the cc linker (/usr/bin/ld -m elf_x86_64) supports shared libraries... yes
+#11 10.07 checking whether -lc should be explicitly linked in... no
+#11 10.10 checking dynamic linker characteristics... GNU/Linux ld.so
+#11 10.12 checking how to hardcode library paths into programs... immediate
+#11 10.12 checking whether stripping libraries is possible... yes
+#11 10.13 checking if libtool supports shared libraries... yes
+#11 10.13 checking whether to build shared libraries... yes
+#11 10.13 checking whether to build static libraries... no
+#11 10.31 
+#11 10.31 creating libtool
+#11 10.35 appending configuration tag "CXX" to libtool
+#11 10.49 configure: patching config.h.in
+#11 10.50 configure: creating ./config.status
+#11 10.66 config.status: creating config.h
+#11 10.75 /bin/bash /usr/src/php/ext/zip/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/zip -I/usr/src/php/ext/zip/include -I/usr/src/php/ext/zip/main -I/usr/src/php/ext/zip -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE    -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/zip/php_zip.c -o php_zip.lo  -MMD -MF php_zip.dep -MT php_zip.lo
+#11 10.96 mkdir .libs
+#11 10.97  cc -I. -I/usr/src/php/ext/zip -I/usr/src/php/ext/zip/include -I/usr/src/php/ext/zip/main -I/usr/src/php/ext/zip -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/zip/php_zip.c -MMD -MF php_zip.dep -MT php_zip.lo  -fPIC -DPIC -o .libs/php_zip.o
+#11 12.71 /bin/bash /usr/src/php/ext/zip/libtool --tag=CC --mode=compile cc -I. -I/usr/src/php/ext/zip -I/usr/src/php/ext/zip/include -I/usr/src/php/ext/zip/main -I/usr/src/php/ext/zip -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE    -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/zip/zip_stream.c -o zip_stream.lo  -MMD -MF zip_stream.dep -MT zip_stream.lo
+#11 12.83  cc -I. -I/usr/src/php/ext/zip -I/usr/src/php/ext/zip/include -I/usr/src/php/ext/zip/main -I/usr/src/php/ext/zip -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE -DZEND_COMPILE_DL_EXT=1 -c /usr/src/php/ext/zip/zip_stream.c -MMD -MF zip_stream.dep -MT zip_stream.lo  -fPIC -DPIC -o .libs/zip_stream.o
+#11 13.06 /bin/bash /usr/src/php/ext/zip/libtool --tag=CC --mode=link cc -shared -I/usr/src/php/ext/zip/include -I/usr/src/php/ext/zip/main -I/usr/src/php/ext/zip -I/usr/local/include/php -I/usr/local/include/php/main -I/usr/local/include/php/TSRM -I/usr/local/include/php/Zend -I/usr/local/include/php/ext -I/usr/local/include/php/ext/date/lib  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DHAVE_CONFIG_H  -fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -D_GNU_SOURCE  -Wl,-O1 -pie  -o zip.la -export-dynamic -avoid-version -prefer-pic -module -rpath /usr/src/php/ext/zip/modules  php_zip.lo zip_stream.lo -lzip
+#11 13.18 cc -shared  .libs/php_zip.o .libs/zip_stream.o  -lzip  -Wl,-O1 -Wl,-soname -Wl,zip.so -o .libs/zip.so
+#11 13.21 creating zip.la
+#11 13.22 (cd .libs && rm -f zip.la && ln -s ../zip.la zip.la)
+#11 13.22 /bin/bash /usr/src/php/ext/zip/libtool --tag=CC --mode=install cp ./zip.la /usr/src/php/ext/zip/modules
+#11 13.25 cp ./.libs/zip.so /usr/src/php/ext/zip/modules/zip.so
+#11 13.25 cp ./.libs/zip.lai /usr/src/php/ext/zip/modules/zip.la
+#11 13.28 PATH="$PATH:/sbin" ldconfig -n /usr/src/php/ext/zip/modules
+#11 13.28 ----------------------------------------------------------------------
+#11 13.28 Libraries have been installed in:
+#11 13.28    /usr/src/php/ext/zip/modules
+#11 13.28 
+#11 13.28 If you ever happen to want to link against installed libraries
+#11 13.28 in a given directory, LIBDIR, you must either use libtool, and
+#11 13.28 specify the full pathname of the library, or use the `-LLIBDIR'
+#11 13.28 flag during linking and do at least one of the following:
+#11 13.28    - add LIBDIR to the `LD_LIBRARY_PATH' environment variable
+#11 13.28      during execution
+#11 13.28    - add LIBDIR to the `LD_RUN_PATH' environment variable
+#11 13.28      during linking
+#11 13.28    - use the `-Wl,--rpath -Wl,LIBDIR' linker flag
+#11 13.28    - have your system administrator add LIBDIR to `/etc/ld.so.conf'
+#11 13.28 
+#11 13.28 See any operating system documentation about shared libraries for
+#11 13.28 more information, such as the ld(1) and ld.so(8) manual pages.
+#11 13.28 ----------------------------------------------------------------------
+#11 13.28 
+#11 13.28 Build complete.
+#11 13.29 Don't forget to run 'make test'.
+#11 13.29 
+#11 13.31 + strip --strip-all modules/zip.so
+#11 13.34 Installing shared extensions:     /usr/local/lib/php/extensions/no-debug-non-zts-20230831/
+#11 13.43 find . -name \*.gcno -o -name \*.gcda | xargs rm -f
+#11 13.43 find . -name \*.lo -o -name \*.o -o -name \*.dep | xargs rm -f
+#11 13.44 find . -name \*.la -o -name \*.a | xargs rm -f
+#11 13.44 find . -name \*.so | xargs rm -f
+#11 13.45 find . -name .libs -a -type d|xargs rm -rf
+#11 13.45 rm -f libphp.la      modules/* libs/*
+#11 13.45 rm -f ext/opcache/jit/zend_jit_x86.c
+#11 13.46 rm -f ext/opcache/jit/zend_jit_arm64.c
+#11 13.46 rm -f ext/opcache/minilua
+#11 DONE 14.4s
+
+#12 [stage-0  3/11] RUN a2enmod rewrite  && sed -ri 's!/var/www/html!/var/www/app/public!g' /etc/apache2/sites-available/000-default.conf  && printf '<Directory /var/www/app/public>\n    AllowOverride All\n    Require all granted\n</Directory>\n' > /etc/apache2/conf-available/laravel.conf  && a2enconf laravel
+#12 0.246 Enabling module rewrite.
+#12 0.251 To activate the new configuration, you need to run:
+#12 0.251   service apache2 restart
+#12 0.281 Enabling conf laravel.
+#12 0.285 To activate the new configuration, you need to run:
+#12 0.285   service apache2 reload
+#12 DONE 0.3s
+
+#13 [stage-0  4/11] COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+#13 DONE 0.2s
+
+#14 [stage-0  5/11] WORKDIR /var/www/app
+#14 DONE 0.0s
+
+#15 [stage-0  6/11] RUN composer create-project --no-scripts --no-interaction --prefer-dist laravel/laravel:^11.0 .  && composer require --no-scripts --no-interaction php-open-source-saver/jwt-auth:^2.0
+#15 0.291 Creating a "laravel/laravel:^11.0" project at "./"
+#15 0.293 Ignoring the "home" config set in the root package, use the COMPOSER_HOME env var to change it.
+#15 0.511 Installing laravel/laravel (v11.6.1)
+#15 0.516   - Downloading laravel/laravel (v11.6.1)
+#15 0.730   - Installing laravel/laravel (v11.6.1): Extracting archive
+#15 1.020 Created project in /var/www/app/.
+#15 1.037 Loading composer repositories with package information
+#15 3.048 Updating dependencies
+#15 3.389 Your requirements could not be resolved to an installable set of packages.
+#15 3.390 
+#15 3.390   Problem 1
+#15 3.390     - Root composer.json requires laravel/framework ^11.31, found laravel/framework[v11.31.0, ..., v11.57.2] but these were not loaded, because they are affected by security advisories ("PKSA-8xww-thk8-8pd2", "PKSA-72qz-99bg-gc1h", "PKSA-9k58-88tz-n56v", "PKSA-t3j2-z489-s8s7", "PKSA-3hwq-8887-7jyg", "PKSA-5dj2-fd25-jhbd", "PKSA-wc5q-4dzj-9kcd", "PKSA-xdzw-wz88-g4fr", "PKSA-h3t8-9js4-fnmt", "PKSA-7567-ypy7-f3yn", "PKSA-sr9t-nhyt-2gqs", "PKSA-sgm8-1xcp-bj7c", "PKSA-16fm-tg19-kz9f", "PKSA-4zx3-v5y3-4kd2", "PKSA-c3qv-pyjx-rn63", "PKSA-zqv1-wb2k-m778", "PKSA-6gnv-zb3x-x4nv", "PKSA-nrwf-drgv-dtyn", "PKSA-7fhc-d1t3-wccc", "PKSA-4wqj-2k6d-zyg3", "PKSA-3x2y-3rbt-8qtd", "PKSA-xggw-63vc-6cjz", "PKSA-zz6c-99qn-3hnd", "PKSA-2jm5-zg8t-gmsk", "PKSA-gzfy-jkc7-87gz", "PKSA-z7tc-rpn4-1cc2", "PKSA-ttj4-387d-f4dg", "PKSA-ckqv-7yzv-gvdp", "PKSA-qvhs-ry2j-51w5", "PKSA-nbbk-znnv-3y2b", "PKSA-273f-gxck-7gpy", "PKSA-yxbx-3c9s-cjt9", "PKSA-b41t-wbzk-9q51", "PKSA-d5tc-s1qs-h781", "PKSA-m5cs-t1y6-qpcs", "PKSA-mdq4-51ck-6kdq", "PKSA-q46n-4fdk-zjr4", "PKSA-qzrn-rnz3-85w1", "PKSA-8qx3-n5y5-vvnd"). Go to https://packagist.org/security-advisories/ to find advisory details. To ignore the advisories, add their IDs to the "policy.advisories.ignore-id" config or add the package to "policy.advisories.ignore". To turn the feature off entirely, you can set "policy.advisories.block" to false.
+#15 3.390 
+#15 ERROR: process "/bin/sh -c composer create-project --no-scripts --no-interaction --prefer-dist laravel/laravel:^11.0 .  && composer require --no-scripts --no-interaction php-open-source-saver/jwt-auth:^2.0" did not complete successfully: exit code: 2
+------
+ > [stage-0  6/11] RUN composer create-project --no-scripts --no-interaction --prefer-dist laravel/laravel:^11.0 .  && composer require --no-scripts --no-interaction php-open-source-saver/jwt-auth:^2.0:
+0.516   - Downloading laravel/laravel (v11.6.1)
+0.730   - Installing laravel/laravel (v11.6.1): Extracting archive
+1.020 Created project in /var/www/app/.
+1.037 Loading composer repositories with package information
+3.048 Updating dependencies
+3.389 Your requirements could not be resolved to an installable set of packages.
+3.390 
+3.390   Problem 1
+3.390     - Root composer.json requires laravel/framework ^11.31, found laravel/framework[v11.31.0, ..., v11.57.2] but these were not loaded, because they are affected by security advisories ("PKSA-8xww-thk8-8pd2", "PKSA-72qz-99bg-gc1h", "PKSA-9k58-88tz-n56v", "PKSA-t3j2-z489-s8s7", "PKSA-3hwq-8887-7jyg", "PKSA-5dj2-fd25-jhbd", "PKSA-wc5q-4dzj-9kcd", "PKSA-xdzw-wz88-g4fr", "PKSA-h3t8-9js4-fnmt", "PKSA-7567-ypy7-f3yn", "PKSA-sr9t-nhyt-2gqs", "PKSA-sgm8-1xcp-bj7c", "PKSA-16fm-tg19-kz9f", "PKSA-4zx3-v5y3-4kd2", "PKSA-c3qv-pyjx-rn63", "PKSA-zqv1-wb2k-m778", "PKSA-6gnv-zb3x-x4nv", "PKSA-nrwf-drgv-dtyn", "PKSA-7fhc-d1t3-wccc", "PKSA-4wqj-2k6d-zyg3", "PKSA-3x2y-3rbt-8qtd", "PKSA-xggw-63vc-6cjz", "PKSA-zz6c-99qn-3hnd", "PKSA-2jm5-zg8t-gmsk", "PKSA-gzfy-jkc7-87gz", "PKSA-z7tc-rpn4-1cc2", "PKSA-ttj4-387d-f4dg", "PKSA-ckqv-7yzv-gvdp", "PKSA-qvhs-ry2j-51w5", "PKSA-nbbk-znnv-3y2b", "PKSA-273f-gxck-7gpy", "PKSA-yxbx-3c9s-cjt9", "PKSA-b41t-wbzk-9q51", "PKSA-d5tc-s1qs-h781", "PKSA-m5cs-t1y6-qpcs", "PKSA-mdq4-51ck-6kdq", "PKSA-q46n-4fdk-zjr4", "PKSA-qzrn-rnz3-85w1", "PKSA-8qx3-n5y5-vvnd"). Go to https://packagist.org/security-advisories/ to find advisory details. To ignore the advisories, add their IDs to the "policy.advisories.ignore-id" config or add the package to "policy.advisories.ignore". To turn the feature off entirely, you can set "policy.advisories.block" to false.
+3.390 
+------
+Dockerfile:19
+
+--------------------
+
+  18 |     # 1) Base de Laravel 11 + librería JWT
+
+  19 | >>> RUN composer create-project --no-scripts --no-interaction --prefer-dist laravel/laravel:^11.0 . \
+
+  20 | >>>  && composer require --no-scripts --no-interaction php-open-source-saver/jwt-auth:^2.0
+
+  21 |     
+
+--------------------
+
+failed to solve: process "/bin/sh -c composer create-project --no-scripts --no-interaction --prefer-dist laravel/laravel:^11.0 .  && composer require --no-scripts --no-interaction php-open-source-saver/jwt-auth:^2.0" did not complete successfully: exit code: 2
+

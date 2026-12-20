@@ -15,8 +15,8 @@ RUN a2enmod rewrite \
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www/app
 
-# 1) Base de Laravel 11 + librería JWT
-RUN composer create-project --no-scripts --no-interaction --prefer-dist laravel/laravel:^11.0 . \
+# 1) Base de Laravel 12 + librería JWT
+RUN composer create-project --no-scripts --no-interaction --prefer-dist laravel/laravel:^12.0 . \
  && composer require --no-scripts --no-interaction php-open-source-saver/jwt-auth:^2.0
 
 # 2) Código propio del proyecto (modelos, controladores, rutas, migraciones, front-end...)

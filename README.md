@@ -11,7 +11,7 @@ El autor inicia sesión y administra (CRUD) **solo su propio** currículum. La p
 (cada usuario solo puede modificar el suyo), pero esta entrega incluye una única cuenta. La información se obtiene dinámicamente desde la API REST.
 
 ## 2. Tecnologías utilizadas
-- **Back-End:** PHP 8.3, Laravel 11 (patrón MVC), API REST en JSON
+- **Back-End:** PHP 8.3, Laravel 12 (patrón MVC), API REST en JSON
 - **Autenticación:** JWT con `php-open-source-saver/jwt-auth` (expira a los 60 min, logout con lista negra)
 - **Front-End:** HTML5, CSS3 y JavaScript puro (Fetch API, `localStorage` solo para el token)
 - **Base de datos:** SQLite
@@ -24,7 +24,7 @@ El autor inicia sesión y administra (CRUD) **solo su propio** currículum. La p
 ├── docker-compose.yml         # Servicio app + volúmenes (BD y fotos)
 ├── docker/entrypoint.sh       # Genera claves, migra y siembra al iniciar
 ├── .env.example               # Variables de entorno de ejemplo
-└── src/                       # Código propio que se monta sobre Laravel 11
+└── src/                       # Código propio que se monta sobre Laravel 12
     ├── app/Models/            # User, Perfil, Formacion, Curso, Habilidad, Experiencia, Proyecto
     ├── app/Http/Controllers/Api/   # Auth, Perfil y CRUD de cada recurso
     ├── app/Http/Middleware/JwtAuthenticate.php
@@ -35,7 +35,7 @@ El autor inicia sesión y administra (CRUD) **solo su propio** currículum. La p
     ├── routes/api.php         # Endpoints de la API REST
     └── public/                # Front-End: index, perfil, login, admin (+ css/ y js/)
 ```
-El `Dockerfile` crea el esqueleto de Laravel 11 con Composer y luego copia encima el contenido de `src/`.
+El `Dockerfile` crea el esqueleto de Laravel 12 con Composer y luego copia encima el contenido de `src/`.
 
 ## 4. Base de datos seleccionada: SQLite
 Es relacional, no requiere un servicio aparte y es suficiente para 3 usuarios. El archivo vive en el
